@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import PortalModal from '@/components/shared/PortalModal';
 import { AlertTriangle, Camera, CheckCircle2, Sparkles, Upload, X } from 'lucide-react';
 import type { CivicReport } from '@/types/civic';
 import { compressImage } from '@/lib/image';
@@ -74,12 +75,7 @@ export function VerifyFixModal({ report, onClose }: VerifyFixModalProps) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-[#080A14]/80 flex items-center justify-center p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="verify-modal-title"
-    >
+    <PortalModal onClose={onClose}>
       <div className="bg-[#121528] rounded-2xl max-w-lg w-full p-5 space-y-4 border border-[#1E2342] shadow-[0_0_40px_rgba(136,85,245,0.18)]">
         <div className="flex items-center justify-between">
           <h3 id="verify-modal-title" className="text-base font-bold tracking-tight text-white tabular-nums">
