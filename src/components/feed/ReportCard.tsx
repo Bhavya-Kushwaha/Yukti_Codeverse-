@@ -15,14 +15,13 @@ import {
   MessageCircle,
   Share2,
   Trash2,
-  X,
 } from 'lucide-react';
 import type { CivicReport } from '@/types/civic';
 import { CATEGORY_LABELS } from '@/lib/seedData';
 import { formatDistance } from '@/lib/geo';
 import { useCivic } from '@/context/CivicContext';
 import { VerifyFixModal } from './VerifyFixModal';
-import { OfficialEmailComposer } from '@/components/shared/OfficialEmailComposer';
+import { OfficialEmailModal } from '@/components/shared/OfficialEmailComposer';
 
 function formatSlaCountdown(report: CivicReport): string {
   if (report.status === 'resolved') return 'Verified Fixed';
@@ -395,49 +394,28 @@ Filed by ${report.boostCount} concerned citizens via CivicSnap.`;
         </div>
       )}
 
-      {/* Official Email Modal */}
-      {showEmailModal && (
-        <div
-          className="fixed inset-0 z-50 bg-[#080A14]/80 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="bg-[#121528] rounded-2xl max-w-xl w-full p-5 space-y-3 border border-[#1E2342] shadow-[0_0_40px_rgba(136,85,245,0.18)] max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between">
-              <h3 className="font-semibold text-base tracking-tight text-white tabular-nums">
-                Official Complaint Email — {report.referenceId}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setShowEmailModal(false)}
-                aria-label="Close email composer"
-                className="p-1.5 rounded-lg hover:bg-[#1E2342] text-slate-400"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <OfficialEmailComposer
-              referenceId={report.referenceId}
-              category={report.category}
-              severityLabel={report.severityLabel}
-              title={report.title}
-              address={report.address}
-              region={{
-                state: report.state,
-                district: report.district,
-                city: report.city,
-              }}
-              lat={report.lat}
-              lng={report.lng}
-              estimatedDimensions={report.estimatedDimensions}
-              delayRiskCostInr={report.delayRiskCostInr}
-              slaHours={report.slaHours}
-              complaintBodyEn={report.complaintBodyEn}
-              complaintBodyHi={report.complaintBodyHi}
-            />
-          </div>
-        </div>
-      )}
+      {/* Official Email Modal (Portaled to document.body) */}
+      <OfficialEmailModal
+        isOpen={showEmailModal}
+        onClose={() => setShowEmailModal(false)}
+        referenceId={report.referenceId}
+        category={report.category}
+        severityLabel={report.severityLabel}
+        title={report.title}
+        address={report.address}
+        region={{
+          state: report.state,
+          district: report.district,
+          city: report.city,
+        }}
+        lat={report.lat}
+        lng={report.lng}
+        estimatedDimensions={report.estimatedDimensions}
+        delayRiskCostInr={report.delayRiskCostInr}
+        slaHours={report.slaHours}
+        complaintBodyEn={report.complaintBodyEn}
+        complaintBodyHi={report.complaintBodyHi}
+      />
 
       {showVerifyModal && (
         <VerifyFixModal report={report} onClose={() => setShowVerifyModal(false)} />

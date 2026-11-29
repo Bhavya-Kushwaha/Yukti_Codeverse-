@@ -13,13 +13,12 @@ import {
   ShieldCheck,
   Trash2,
   UserCheck,
-  X,
   Zap,
 } from 'lucide-react';
 import { useCivic } from '@/context/CivicContext';
 import type { CivicReport } from '@/types/civic';
 import { CATEGORY_LABELS } from '@/lib/seedData';
-import { OfficialEmailComposer } from '@/components/shared/OfficialEmailComposer';
+import { OfficialEmailModal } from '@/components/shared/OfficialEmailComposer';
 import { VerifyFixModal } from '@/components/feed/VerifyFixModal';
 
 export function ProfileView() {
@@ -387,46 +386,27 @@ export function ProfileView() {
       </div>
 
       {emailReport && (
-        <div
-          className="fixed inset-0 z-50 bg-[#080A14]/80 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="bg-[#121528] rounded-2xl max-w-xl w-full p-5 space-y-3 border border-[#1E2342] max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between">
-              <h3 className="font-semibold text-base tracking-tight text-white tabular-nums">
-                Official Complaint Email — {emailReport.referenceId}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setEmailReport(null)}
-                aria-label="Close email composer"
-                className="p-1.5 rounded-lg hover:bg-[#1E2342] text-slate-400"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <OfficialEmailComposer
-              referenceId={emailReport.referenceId}
-              category={emailReport.category}
-              severityLabel={emailReport.severityLabel}
-              title={emailReport.title}
-              address={emailReport.address}
-              region={{
-                state: emailReport.state,
-                district: emailReport.district,
-                city: emailReport.city,
-              }}
-              lat={emailReport.lat}
-              lng={emailReport.lng}
-              estimatedDimensions={emailReport.estimatedDimensions}
-              delayRiskCostInr={emailReport.delayRiskCostInr}
-              slaHours={emailReport.slaHours}
-              complaintBodyEn={emailReport.complaintBodyEn}
-              complaintBodyHi={emailReport.complaintBodyHi}
-            />
-          </div>
-        </div>
+        <OfficialEmailModal
+          isOpen
+          onClose={() => setEmailReport(null)}
+          referenceId={emailReport.referenceId}
+          category={emailReport.category}
+          severityLabel={emailReport.severityLabel}
+          title={emailReport.title}
+          address={emailReport.address}
+          region={{
+            state: emailReport.state,
+            district: emailReport.district,
+            city: emailReport.city,
+          }}
+          lat={emailReport.lat}
+          lng={emailReport.lng}
+          estimatedDimensions={emailReport.estimatedDimensions}
+          delayRiskCostInr={emailReport.delayRiskCostInr}
+          slaHours={emailReport.slaHours}
+          complaintBodyEn={emailReport.complaintBodyEn}
+          complaintBodyHi={emailReport.complaintBodyHi}
+        />
       )}
 
       {verifyReport && (
